@@ -116,6 +116,7 @@ body[data-l]{--pri:var(--lb);--pri-ink:var(--li);--pri-soft:var(--ls)}
 .tile .meta{padding:10px 12px 12px}
 .tile .meta b{display:block;font-weight:600;line-height:1.4;word-break:break-word}
 .tile .meta span{font-size:13px;color:var(--muted)}
+.tile .del.ask{width:auto;padding:0 12px;border-radius:18px;background:#B3261E;color:#fff;border-color:#B3261E;font-weight:600}
 .tile .del{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface)}
 .hubmsg{padding:18px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
 .reslist{display:grid;gap:8px}
@@ -307,7 +308,14 @@ const toMin=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+
 
 let S={lv:'p2',sel:[],start:'09:00',view:null};
 let lastFocus=null;
-let DBH=null,R=[],canWrite=true,loadState='loading',hubKind='all';
+const API='https://script.google.com/macros/s/AKfycby7KIQE6PWDa54RsmaZHhxPo0Buwg2X0UcTMZfgvJ1imgPxGJ-3i8xCpg5eNfjOi2OF/exec';
+let DBH=null,R=[],canWrite=true,loadState='loading',hubKind='all',editUnlocked=false,PIN='',pendingDel='';
+const canEdit=()=>(DBH&&canWrite)||(!DBH&&!!API&&editUnlocked);
+async function apiPost(body){
+ const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});
+ return await r.json();
+}
+const apiMsg=e=>e==='pin'?'PIN ไม่ถูกต้อง':e==='locked'?'ใส่ PIN ผิดหลายครั้ง รอประมาณ 1 ชั่วโมงแล้วลองใหม่':e==='url'?'ลิงก์ต้องขึ้นต้นด้วย https://':'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง';
 const okUrl=u=>/^https:\/\/[^\s]+$/i.test(u||'');
 const resFor=(tid,lid)=>R.filter(r=>(r.theme===tid||r.theme==='all')&&(r.lv===lid||r.lv==='all'));
 const ICON={slide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
@@ -318,25 +326,25 @@ function tileHtml(r,list){
  const lvn=r.lv==='all'?'ทุกระดับ':(lvOf(r.lv)?.name||'');
  const inner=`<div class="thumb">${ICON[r.kind]||ICON.slide}</div><div class="meta"><b>${esc(r.title||'ไม่มีชื่อ')}</b><span>${esc(th)} · ${esc(lvn)}</span></div>`;
  const link=okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${esc(r.title||'')} ในแท็บใหม่">${inner}</a>`:`<a>${inner}</a>`;
- return `<div class="tile ${r.kind==='song'?'song':'slide'}"><span class="kind">${KIND[r.kind]||''}</span>${link}${canWrite&&DBH?`<button type="button" class="del" data-delres="${esc(r.id)}" aria-label="ลบลิงก์ ${esc(r.title||'')}">×</button>`:''}</div>`;
+ return `<div class="tile ${r.kind==='song'?'song':'slide'}"><span class="kind">${KIND[r.kind]||''}</span>${link}${canEdit()?`<button type="button" class="del${pendingDel===r.id?' ask':''}" data-delres="${esc(r.id)}" aria-label="ลบลิงก์ ${esc(r.title||'')}">${pendingDel===r.id?'ลบ?':'×'}</button>`:''}</div>`;
 }
 function renderHub(){
  const L=lvOf(S.lv);
  const tools=$('hubtools');
- tools.innerHTML=['all','slide','song'].map(k=>`<button type="button" class="chip" data-hk="${k}" aria-pressed="${hubKind===k}">${k==='all'?'ทั้งหมด':KIND[k]}</button>`).join('')+'<span class="sp"></span>'+(DBH&&canWrite?'<button type="button" class="btn pri" data-addres>เพิ่มลิงก์</button>':'');
+ tools.innerHTML=['all','slide','song'].map(k=>`<button type="button" class="chip" data-hk="${k}" aria-pressed="${hubKind===k}">${k==='all'?'ทั้งหมด':KIND[k]}</button>`).join('')+'<span class="sp"></span>'+(canEdit()?'<button type="button" class="btn pri" data-addres>เพิ่มลิงก์</button>':'')+(!DBH&&API?`<button type="button" class="btn" data-edit>${editUnlocked?'เสร็จสิ้นการแก้ไข':'แก้ไขลิงก์'}</button>`:'');
  let items=R.filter(r=>(r.lv===S.lv||r.lv==='all')&&(hubKind==='all'||r.kind===hubKind));
  let h;
  if(!DBH&&loadState==='none')h=`<p class="hubmsg">ยังไม่มีลิงก์สไลด์และเพลงในคลัง</p>`;
  else if(loadState==='loading')h=`<p class="hubmsg">กำลังโหลดลิงก์</p>`;
  else if(loadState==='slow'&&!R.length)h=`<p class="hubmsg">ยังเชื่อมต่อคลังลิงก์ไม่ได้ ลองเปิดหน้านี้ใหม่ภายหลัง</p>`;
- else if(!items.length)h=`<p class="hubmsg">ยังไม่มีลิงก์สำหรับ${esc(L.name)}${DBH&&canWrite?' กดเพิ่มลิงก์เพื่อวางลิงก์ Google สไลด์หรือเพลงจากยูทูป':''}</p>`;
+ else if(!items.length)h=`<p class="hubmsg">ยังไม่มีลิงก์สำหรับ${esc(L.name)}${canEdit()?' กดเพิ่มลิงก์เพื่อวางลิงก์ Google สไลด์หรือเพลงจากยูทูป':''}</p>`;
  else h=`<div class="tiles">${items.map(r=>tileHtml(r)).join('')}</div>`;
  $('hub').innerHTML=h;
 }
 function renderResBox(){
  const b=$('resBox');if(!b||!S.view||!S.view.startsWith('detail:'))return;
  const id=S.view.slice(7),items=resFor(id,S.lv);
- b.innerHTML=(items.length?`<div class="reslist">${items.map(r=>tileHtml(r)).join('')}</div>`:`<p class="note" style="margin:0">ยังไม่มีสไลด์หรือเพลงของหัวข้อนี้</p>`)+(DBH&&canWrite?`<p style="margin:10px 0 0"><button type="button" class="btn" data-addres="${id}">เพิ่มลิงก์ให้หัวข้อนี้</button></p>`:'');
+ b.innerHTML=(items.length?`<div class="reslist">${items.map(r=>tileHtml(r)).join('')}</div>`:`<p class="note" style="margin:0">ยังไม่มีสไลด์หรือเพลงของหัวข้อนี้</p>`)+(canEdit()?`<p style="margin:10px 0 0"><button type="button" class="btn" data-addres="${id}">เพิ่มลิงก์ให้หัวข้อนี้</button></p>`:'');
 }
 function renderForm(pre){
  const back=S.view;
@@ -359,25 +367,61 @@ async function saveRes(){
  if(!title){err.textContent='ใส่ชื่อที่แสดงก่อน';return}
  if(!okUrl(url)){err.textContent='ลิงก์ต้องขึ้นต้นด้วย https://';return}
  const rec={kind:$('f-kind').value,theme:$('f-theme').value,lv:$('f-lv').value,title,url,t:Date.now()};
+ const btn=document.querySelector('[data-saveres]');if(btn)btn.disabled=true;
  try{
-  await DBH.collection('res').add(rec);
+  if(DBH){await DBH.collection('res').add(rec)}
+  else{
+   const j=await apiPost({action:'add',pin:PIN,rec});
+   if(!j.ok){err.textContent=apiMsg(j.error);if(btn)btn.disabled=false;if(j.error==='pin'||j.error==='locked'){editUnlocked=false;PIN='';renderHub()}return}
+   await loadStatic();
+  }
   const back=$('fm').dataset.back;
   if(back&&back.startsWith('detail:'))renderDetail(back.slice(7));else closeSheet();
  }catch(e){
-  err.textContent=(e&&e.code==='invalid_argument')?'บัญชีนี้ไม่มีสิทธิ์เพิ่มลิงก์ ให้เจ้าของหน้าเป็นผู้เพิ่ม':'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง';
+  if(btn)btn.disabled=false;
+  err.textContent=(e&&e.code==='invalid_argument')?'บัญชีนี้ไม่มีสิทธิ์เพิ่มลิงก์ ให้เจ้าของหน้าเป็นผู้เพิ่ม':'บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่';
  }
 }
 async function delRes(id){
- try{await DBH.doc('res/'+id).delete()}catch(e){}
+ if(pendingDel!==id){
+  pendingDel=id;renderHub();renderResBox();
+  setTimeout(()=>{if(pendingDel===id){pendingDel='';renderHub();renderResBox()}},3500);
+  return;
+ }
+ pendingDel='';
+ try{
+  if(DBH){await DBH.doc('res/'+id).delete()}
+  else{
+   const j=await apiPost({action:'del',pin:PIN,id});
+   if(!j.ok&&(j.error==='pin'||j.error==='locked')){editUnlocked=false;PIN=''}
+   await loadStatic();
+  }
+ }catch(e){}
+ renderHub();renderResBox();
+}
+function renderPin(){
+ S.view='pin';
+ openSheet(`<div class="sheet-h"><h2 id="ovT">เข้าโหมดแก้ไข</h2><button type="button" class="x" data-close aria-label="ปิด">×</button></div>
+ <div class="fm"><div><label for="f-pin">รหัส PIN สำหรับแก้ไขลิงก์</label><input id="f-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="40"></div>
+ <div class="err" id="f-err" role="alert"></div>
+ <button type="button" class="btn pri" data-unlock>ปลดล็อก</button></div>`);
+}
+async function unlock(){
+ const v=$('f-pin').value.trim(),err=$('f-err');
+ if(!v){err.textContent='ใส่ PIN ก่อน';return}
+ const btn=document.querySelector('[data-unlock]');btn.disabled=true;
+ try{
+  const j=await apiPost({action:'check',pin:v});
+  if(j.ok){PIN=v;editUnlocked=true;closeSheet();renderHub();return}
+  err.textContent=apiMsg(j.error);
+ }catch(e){err.textContent='เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'}
+ btn.disabled=false;
 }
 async function loadStatic(){
- try{
-  const r=await fetch('links.json',{cache:'no-cache'});
-  if(!r.ok)throw new Error('no file');
-  const j=await r.json();
-  R=(Array.isArray(j)?j:[]).map((x,i)=>Object.assign({id:'s'+i,t:i},x));
-  loadState='ok';canWrite=false;
- }catch(e){loadState='none'}
+ let ok=false;
+ if(API){try{const r=await fetch(API);if(r.ok){const j=await r.json();if(Array.isArray(j)){R=j;ok=true}}}catch(e){}}
+ if(!ok){try{const r=await fetch('links.json',{cache:'no-cache'});if(r.ok){const j=await r.json();R=(Array.isArray(j)?j:[]).map((x,i)=>Object.assign({id:'s'+i,t:i},x));ok=true}}catch(e){}}
+ loadState=ok?'ok':'none';canWrite=false;
  renderHub();renderResBox();
 }
 async function initDb(){
@@ -549,6 +593,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.lv){S.lv=b.dataset.lv;renderAll();return}
  if(b.dataset.pack!==undefined){const k=+b.dataset.pack;S.sel=k?ORDER[S.lv].slice(0,k):[];renderAll();return}
+ if(b.hasAttribute('data-edit')){if(editUnlocked){editUnlocked=false;PIN='';pendingDel='';renderHub()}else renderPin();return}
+ if(b.hasAttribute('data-unlock')){unlock();return}
  if(b.dataset.hk){hubKind=b.dataset.hk;renderHub();return}
  if(b.dataset.addres!==undefined){renderForm(b.dataset.addres?{theme:b.dataset.addres}:null);return}
  if(b.hasAttribute('data-saveres')){saveRes();return}
