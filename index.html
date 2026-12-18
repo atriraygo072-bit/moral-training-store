@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังชุดอบรมคุณธรรม จริยธรรม</title>
+<meta name="claude:search" content="หน้าเว็บคล้ายร้านค้าสำหรับเลือกชุดอบรมคุณธรรม จริยธรรม ผู้ใช้เลือกกลุ่มผู้เข้าอบรม 5 ระดับตั้งแต่ประถมต้นถึงผู้ใหญ่ แล้วเลือกหัวข้อหลักธรรม 8 ชุด ดูเรื่องเล่า กิจกรรม โครงสไลด์ และสร้างตารางอบรมพร้อมคัดลอกเป็นข้อความ ใช้สีเขียวเข้มกับเหลืองอำพัน เป็นร่างแผนอบรมสำหรับครู พระวิทยากร และหน่วยงาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout idea: one column storefront. step 1 audience, step 2 theme shelf, step 3 my kit in a bottom bar and sheet */
+:root{--bg:#F5F7F3;--surface:#FFFFFF;--ink:#1D2B28;--muted:#586864;--line:#D6DDD7;--pri:#1F5E50;--pri-ink:#FFFFFF;--pri-soft:#E3F0EB;--acc:#B86E00;--acc-soft:#FFF0D2;
+--f-display:"Noto Serif Thai","Sarabun",serif;--f-body:"Sarabun","Noto Sans Thai",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111917;--surface:#1A2421;--ink:#E7EEEB;--muted:#9DB0A9;--line:#2E3C38;--pri:#5CC4AE;--pri-ink:#08201A;--pri-soft:#1D3A33;--acc:#F0B03A;--acc-soft:#3A2E12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111917;--surface:#1A2421;--ink:#E7EEEB;--muted:#9DB0A9;--line:#2E3C38;--pri:#5CC4AE;--pri-ink:#08201A;--pri-soft:#1D3A33;--acc:#F0B03A;--acc-soft:#3A2E12;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,var(--pri-soft) 0,var(--bg) 360px) no-repeat,var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;padding-bottom:96px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.35;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* level palette: 1 yellow, 2 green, 3 sky, 4 violet, 5 rose. lc fill, ld text, ls tint, lb button, li button text */
+[data-l="p1"]{--lc:light-dark(#FFB400,#FFC21A);--ld:light-dark(#8A5200,#FFD35C);--ls:light-dark(#FFF1C4,#3A2E08);--lb:light-dark(#9A5A00,#FFC21A);--li:light-dark(#FFFFFF,#2A1D00)}
+[data-l="p2"]{--lc:light-dark(#2EBF5B,#3DD56C);--ld:light-dark(#0F6E2B,#6CE696);--ls:light-dark(#D9F6E1,#10301B);--lb:light-dark(#127A30,#3DD56C);--li:light-dark(#FFFFFF,#04200D)}
+[data-l="m1"]{--lc:light-dark(#19B5D8,#35C8EA);--ld:light-dark(#0A6580,#6ADBF5);--ls:light-dark(#D5F3FB,#0C2F3A);--lb:light-dark(#0B7390,#35C8EA);--li:light-dark(#FFFFFF,#031F27)}
+[data-l="m2"]{--lc:light-dark(#8B5CF6,#A47DFF);--ld:light-dark(#5127B8,#C3AEFF);--ls:light-dark(#EBE3FF,#241A45);--lb:light-dark(#6338D1,#A47DFF);--li:light-dark(#FFFFFF,#150A33)}
+[data-l="ad"]{--lc:light-dark(#F0457A,#FF6B97);--ld:light-dark(#A3103F,#FF9DB9);--ls:light-dark(#FFE0EA,#3E1626);--lb:light-dark(#C21650,#FF6B97);--li:light-dark(#FFFFFF,#33081A)}
+body[data-l]{--pri:var(--lb);--pri-ink:var(--li);--pri-soft:var(--ls)}
+.rb{height:8px;background:linear-gradient(90deg,#FFB400 0 20%,#2EBF5B 20% 40%,#19B5D8 40% 60%,#8B5CF6 60% 80%,#F0457A 80%)}
+</style>
+<div class="rb" aria-hidden="true"></div>
+
+<style>
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.top{padding:28px 0 8px}
+.top .kicker{font-size:14px;color:var(--ld);font-weight:600;letter-spacing:.02em}
+.top h1{font-size:clamp(26px,5vw,38px);margin:4px 0 8px;color:var(--ld)}
+.top p{margin:0;color:var(--muted);max-width:60ch}
+.draft{display:inline-block;margin-top:12px;font-size:13px;background:var(--acc-soft);color:var(--acc);border-radius:6px;padding:2px 10px;font-weight:600}
+.step{margin-top:28px}
+.step-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.step-h .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-weight:600;font-size:15px}
+.step-h h2{font-size:20px}
+</style>
+<header class="wrap top">
+  <div class="kicker">ชุดอบรมพร้อมใช้ สำหรับครู พระวิทยากร และหน่วยงาน</div>
+  <h1>คลังชุดอบรมคุณธรรม จริยธรรม</h1>
+  <p>เลือกกลุ่มผู้เข้าอบรม แล้วหยิบหัวข้อที่ต้องการใส่ชุดของคุณ แต่ละหัวข้อมีเรื่องเล่า กิจกรรม โครงสไลด์ และวิธีวัดผลที่ปรับให้เหมาะกับวัยนั้น</p>
+  <span class="draft">ฉบับร่าง ควรให้ครูหรือพระวิทยากรตรวจก่อนนำไปใช้</span>
+</header>
+
+<style>
+.lv-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lv{background:var(--surface);border:1.5px solid var(--line);border-top:7px solid var(--lc);border-radius:12px;padding:10px 10px 12px;text-align:left;min-height:84px;display:flex;flex-direction:column;gap:2px}
+.lv .no{font-size:12px;color:var(--ld);font-weight:600}
+.lv .nm{font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.3}
+.lv .gr{font-size:13px;color:var(--muted)}
+.lv[aria-pressed="true"]{border-color:var(--lc);background:var(--ls);box-shadow:inset 0 0 0 2px var(--lc)}
+.lv[aria-pressed="true"] .nm{color:var(--ld)}
+.lvinfo{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--pri);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 20px}
+.lvinfo dt{font-size:13px;color:var(--muted)}
+.lvinfo dd{margin:0;font-size:15px}
+@media (max-width:720px){.lv-grid{grid-template-columns:repeat(2,1fr)}.lv:last-child{grid-column:1/-1}.lvinfo{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+<section class="step" aria-labelledby="s1">
+  <div class="step-h"><span class="n">1</span><h2 id="s1">เลือกกลุ่มผู้เข้าอบรม</h2></div>
+  <div class="lv-grid" id="levels" role="group" aria-label="กลุ่มผู้เข้าอบรม"></div>
+  <dl class="lvinfo" id="lvinfo"></dl>
+</section>
+
+<style>
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid var(--pri);color:var(--pri);background:transparent;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:500}
+.chip:hover{background:var(--pri-soft)}
+.chip.ghost{border-color:var(--line);color:var(--muted)}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:720px){.shelf{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1.5px solid var(--line);border-top:7px solid var(--pri);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card.on{border-color:var(--pri);background:var(--pri-soft);box-shadow:inset 0 0 0 1px var(--pri)}
+.card.on .case{background:var(--surface)}
+.card .term{font-size:13px;color:var(--ld);font-weight:600}
+.card h3{font-size:19px}
+.card .tag{margin:0;color:var(--muted);font-size:15px}
+.card .case{margin:2px 0 0;font-size:14.5px;padding:8px 12px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 8px 8px 0}
+.card .case b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.btn{border-radius:10px;padding:10px 16px;min-height:44px;border:1.5px solid var(--line);background:transparent;font-weight:500}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.btn.grow{flex:1}
+.btn.pri[aria-pressed="true"]{background:var(--pri-soft);color:var(--pri)}
+</style>
+<section class="step" aria-labelledby="s2">
+  <div class="step-h"><span class="n">2</span><h2 id="s2">เลือกหัวข้อใส่ชุดของคุณ</h2></div>
+  <div class="quick" id="quick"></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+<style>
+.hubtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.hubtools .chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink)}
+.hubtools .sp{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.tile a{color:inherit;text-decoration:none;display:flex;flex-direction:column;flex:1}
+.tile .thumb{height:92px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri)}
+.tile.song .thumb{background:var(--acc-soft);color:var(--acc)}
+.tile .thumb svg{width:38px;height:38px}
+.tile .kind{position:absolute;top:8px;left:8px;font-size:12px;font-weight:600;background:var(--surface);border-radius:6px;padding:0 8px}
+.tile .meta{padding:10px 12px 12px}
+.tile .meta b{display:block;font-weight:600;line-height:1.4;word-break:break-word}
+.tile .meta span{font-size:13px;color:var(--muted)}
+.tile .del{position:absolute;top:6px;right:6px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface)}
+.hubmsg{padding:18px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.reslist{display:grid;gap:8px}
+.reslist .tile{flex-direction:row;align-items:center}
+.reslist .tile .thumb{height:auto;align-self:stretch;width:64px;flex:none}
+.reslist .tile .thumb svg{width:28px;height:28px}
+.reslist .tile .kind{display:none}
+.fm{display:grid;gap:12px;margin-top:14px}
+.fm label{font-size:14px;color:var(--muted);display:block;margin-bottom:2px}
+.fm input,.fm select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-height:44px}
+.fm .err{color:#B3261E;font-size:14px;min-height:20px}
+</style>
+<section class="step" aria-labelledby="s3">
+  <div class="step-h"><span class="n">3</span><h2 id="s3">คลังสไลด์และเพลงประกอบ</h2></div>
+  <div class="hubtools" id="hubtools"></div>
+  <div id="hub"></div>
+</section>
+</main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:4px solid var(--pri);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.bar .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .sum{flex:1;min-width:0}
+.bar .sum b{display:block;font-family:var(--f-display);font-size:16px}
+.bar .sum span{font-size:14px;color:var(--muted)}
+.ov{position:fixed;inset:0;background:rgba(10,20,17,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92%;overflow-y:auto;border-radius:18px 18px 0 0;padding:0 16px 24px}
+.sheet-h{position:sticky;top:0;background:var(--bg);display:flex;align-items:flex-start;gap:12px;padding:16px 0 10px;border-bottom:4px solid var(--pri);z-index:1}
+.sheet-h h2{font-size:21px;flex:1}
+.sheet-h .x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:20px;line-height:1}
+.sec{margin-top:18px}
+.sec h3{font-size:16px;color:var(--pri);margin-bottom:6px}
+.sec p,.sec ul,.sec ol{margin:0}
+.sec ul,.sec ol{padding-left:22px}
+.tl{display:grid;grid-template-columns:repeat(5,auto);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.tl div{padding:8px 10px;font-size:13.5px;border-right:1px solid var(--line);text-align:center}
+.tl div:last-child{border-right:0}
+.tl b{display:block;font-size:17px;color:var(--pri);font-variant-numeric:tabular-nums}
+.slides{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:6px}
+.slides li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px 8px 44px;position:relative;font-size:15px}
+.slides li::before{content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:6px;background:var(--pri-soft);color:var(--pri);font-weight:600;display:grid;place-items:center;font-size:13px}
+.box{background:var(--acc-soft);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.ag{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ag li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.ag li.gap{background:transparent;border-style:dashed;color:var(--muted);font-size:14px;padding:6px 12px}
+.ag .tm{flex:none;width:92px;font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
+.ag .nm{flex:1;min-width:0;font-weight:500}
+.ag .mv{flex:none;display:flex;gap:4px}
+.ag .mv button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:transparent}
+.tf{display:flex;align-items:center;gap:10px;margin:12px 0}
+.tf input{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-height:44px}
+textarea.plan{width:100%;min-height:180px;font:inherit;font-size:14px;line-height:1.6;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.empty{text-align:center;color:var(--muted);padding:28px 0}
+.note{font-size:13.5px;color:var(--muted);margin-top:28px}
+</style>
+<div class="bar"><div class="in">
+  <div class="sum"><b id="barA">ชุดของคุณยังว่าง</b><span id="barB">เลือกหัวข้อจากด้านบนได้เลย</span></div>
+  <button class="btn pri" id="openCart" type="button">ดูแผนอบรม</button>
+</div></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const LV=[
+{id:'p1',name:'ประถมต้น',grade:'ป.1-3 · อายุ 6-9 ปี',min:40,max:3,
+ style:'ภาพการ์ตูน เพลง นิทาน เกมเคลื่อนไหว ตัวอักษรใหญ่ ไม่เกิน 8 คำต่อสไลด์',
+ assess:'สมุดสะสมความดีและสติกเกอร์ ครูสังเกตพฤติกรรมในชั้นเรียน',
+ focus:'รู้จักและทำตามได้',
+ mat:'การ์ดภาพ สติกเกอร์ ตุ๊กตามือ เพลงประกอบท่าทาง กระดาษและสีสำหรับวาดภาพ',
+ open:'เพลงหรือเกมวอร์มอัปเคลื่อนไหว'},
+{id:'p2',name:'ประถมปลาย',grade:'ป.4-6 · อายุ 9-12 ปี',min:50,max:4,
+ style:'นิทานชาดกและเรื่องจริง ละครสั้น เกมกลุ่ม คลิปสั้น 2-3 นาที',
+ assess:'แบบบันทึกความดี 1 สัปดาห์ ละครสั้นกลุ่ม ครูประเมินพฤติกรรม',
+ focus:'เข้าใจเหตุผลและเลือกทำสิ่งที่ถูก',
+ mat:'ใบงานกลุ่ม ป้ายบทบาท กระดาษชาร์ต ตารางบันทึกความดี คลิปสั้น',
+ open:'คำถามชวนคิดและเกมสั้น'},
+{id:'m1',name:'มัธยมต้น',grade:'ม.1-3 · อายุ 12-15 ปี',min:50,max:4,
+ style:'สถานการณ์จำลอง บทบาทสมมติ อภิปรายกลุ่มเล็ก คลิปข่าวจริงที่เหมาะกับวัย',
+ assess:'แบบสะท้อนคิด ใบงานกรณีศึกษา ข้อตกลงร่วมของชั้นเรียน',
+ focus:'วิเคราะห์ผลของการกระทำและรู้เท่าทันแรงกดดันจากเพื่อน',
+ mat:'บัตรสถานการณ์ ใบงานกรณีศึกษา สมุดสะท้อนคิด กระดาษโน้ตสำหรับระดมความคิด',
+ open:'คลิปหรือสถานการณ์ที่ปลุกความสนใจ'},
+{id:'m2',name:'มัธยมปลาย',grade:'ม.4-6 · อายุ 15-18 ปี',min:60,max:5,
+ style:'กรณีศึกษาจริง โต้วาทีเชิงจริยธรรม โครงงานจิตอาสา วิทยากรรับเชิญ',
+ assess:'โครงงานคุณธรรม แฟ้มสะสมงาน ประเมินตนเองและประเมินเพื่อน',
+ focus:'ตัดสินใจเชิงจริยธรรมและนำไปปฏิบัติจริง',
+ mat:'กรณีศึกษา แบบวางแผนโครงงาน แบบประเมินตนเองและเพื่อน อุปกรณ์นำเสนอ',
+ open:'คำถามท้าทายความคิด'},
+{id:'ad',name:'ผู้ใหญ่',grade:'ผู้ปกครอง ครู ข้าราชการ ประชาชน',min:60,max:5,
+ style:'กรณีศึกษา เสวนา เล่าประสบการณ์ ปฏิบัติสติสั้นๆ แลกเปลี่ยนกลุ่มเล็ก',
+ assess:'แบบสะท้อนคิด ข้อตกลงปฏิบัติ 30 วัน ติดตามผลทางกลุ่มไลน์',
+ focus:'นำไปใช้ในครอบครัว การงาน และชุมชน เป็นแบบอย่างให้ผู้อื่น',
+ mat:'ใบกรณีศึกษา แบบข้อตกลงปฏิบัติ 30 วัน เสื่อหรือเบาะสำหรับฝึกสติ กลุ่มไลน์ติดตามผล',
+ open:'คำถามเปิดใจและการเล่าประสบการณ์'}
+];
+const T=[
+{id:'gratitude',name:'กตัญญูกตเวที',tag:'รู้คุณและตอบแทนคุณ',term:'กตัญญูกตเวที · ทิศ 6',
+ blurb:'กตัญญู คือรู้คุณที่ผู้อื่นทำให้ กตเวที คือตอบแทนคุณนั้น ในหลักทิศ 6 บิดามารดาเป็นทิศเบื้องหน้า',
+ obj:['อธิบายความหมายของความกตัญญูกตเวที','บอกคุณของบุพการีและผู้มีพระคุณ','วางแผนแสดงความกตัญญูด้วยการกระทำจริง'],
+ cell:{
+ p1:{c:'นิทานลูกนกตัวน้อยกับแม่นกที่หาอาหารมาป้อนทุกวัน',a:'เพลงและท่าทาง "แม่รักหนู" วาดภาพสิ่งที่แม่ทำให้ ฝึกกราบและไหว้ผู้ใหญ่'},
+ p2:{c:'ชาดกเรื่องพญาช้างเลี้ยงแม่ตาบอด (มาตุโปสกชาดก)',a:'ละครสั้นกลุ่ม "หนึ่งวันของพ่อแม่" เขียนการ์ดขอบคุณ และรับภารกิจช่วยงานบ้าน 3 อย่าง'},
+ m1:{c:'วัยรุ่นที่อายที่พ่อแม่มารับหน้าโรงเรียน',a:'บทบาทสมมติสนทนากับผู้ปกครองโดยไม่ทะเลาะกัน และเขียนจดหมายถึงตัวเองในอีก 10 ปี'},
+ m2:{c:'ลูกที่ต้องดูแลผู้ปกครองสูงวัยพร้อมกับเรียนและทำงาน',a:'อภิปรายกลุ่มเรื่องความกตัญญูกับการใช้ชีวิตของตนเอง และวางแผนโครงการเยี่ยมผู้สูงอายุ'},
+ ad:{c:'ผู้ใหญ่วัยกลางคนที่ต้องดูแลทั้งพ่อแม่และลูกในเวลาเดียวกัน',a:'เสวนากลุ่มเล็กแลกเปลี่ยนวิธีดูแลพ่อแม่ และตั้งข้อตกลงกตัญญู 30 วัน'}}},
+{id:'honesty',name:'สัจจะ ความซื่อสัตย์',tag:'พูดจริง ทำจริง ไม่โกง',term:'สัจจะ · ฆราวาสธรรม 4 · ศีลข้อ 4',
+ blurb:'สัจจะ คือความจริงใจ พูดอย่างไรทำอย่างนั้น เป็นข้อหนึ่งของฆราวาสธรรม 4 และเป็นแก่นของศีลข้อมุสาวาทา',
+ obj:['อธิบายความหมายของความซื่อสัตย์และสัจจะ','บอกผลดีของการพูดความจริงและผลเสียของการโกหก','ตั้งสัจจะที่ทำได้จริงและทำตามจนสำเร็จ'],
+ cell:{
+ p1:{c:'นิทานเด็กเลี้ยงแกะที่โกหกว่าหมาป่ามาจนไม่มีใครเชื่อ',a:'เกม "จริงหรือไม่จริง" ยกป้ายหน้ายิ้มหรือหน้าเศร้า และฝึกเก็บของตกได้ส่งครู'},
+ p2:{c:'เด็กเก็บเงินได้แล้วนำไปคืนเจ้าของ',a:'ละครสั้น "ทางสองแพร่ง" ให้กลุ่มเลือกทางและแสดงผลที่ตามมา แล้วทำสัญญาใจ 1 สัปดาห์'},
+ m1:{c:'คัดลอกการบ้านเพื่อน และเพื่อนขอให้ช่วยปิดบัง',a:'บทบาทสมมติฝึกปฏิเสธอย่างสุภาพ และเขียนหลักการ "ซื่อสัตย์แม้ไม่มีใครเห็น"'},
+ m2:{c:'กรณีโกงข้อสอบและการอ้างผลงานผู้อื่นในโครงงาน',a:'โต้วาทีเชิงจริยธรรมเรื่องความลับของเพื่อนกับความซื่อสัตย์ และจัดทำข้อตกลงด้านความซื่อสัตย์ทางวิชาการ'},
+ ad:{c:'การทุจริตเล็กๆ ในที่ทำงาน เช่น เซ็นเอกสารแทนกัน หรือใช้ของหลวงเป็นของส่วนตัว',a:'วิเคราะห์ว่าเรื่องเล็กขยายเป็นเรื่องใหญ่ได้อย่างไร แล้วกลุ่มร่างแนวปฏิบัติความโปร่งใสของหน่วยงานหรือชุมชน'}}},
+{id:'kindness',name:'เมตตา กรุณา',tag:'ปรารถนาดี ไม่รังแกกัน',term:'พรหมวิหาร 4',
+ blurb:'พรหมวิหาร 4 คือธรรมของผู้มีใจกว้าง ได้แก่ เมตตา ปรารถนาให้เป็นสุข กรุณา อยากช่วยให้พ้นทุกข์ มุทิตา ยินดีเมื่อผู้อื่นได้ดี อุเบกขา วางใจเป็นกลาง',
+ obj:['บอกความหมายของพรหมวิหาร 4','แยกพฤติกรรมรังแกกันออกจากการช่วยเหลือกัน','ลงมือช่วยเหลือหรือให้กำลังใจผู้อื่นในชีวิตจริง'],
+ cell:{
+ p1:{c:'นิทานลูกสุนัขหลงทางที่มีเพื่อนช่วยพากลับบ้าน',a:'เกม "เพื่อนช่วยเพื่อน" จับคู่ช่วยกันทำงานศิลปะ และฝึกพูด ขอโทษ ขอบคุณ ไม่เป็นไร'},
+ p2:{c:'เด็กที่ถูกล้อเพราะรูปร่างหน้าตา',a:'ละครสั้น 3 บทบาท ผู้ถูกรังแก ผู้รังแก ผู้เห็นเหตุการณ์ แล้วหาทางช่วยเหลือที่ปลอดภัย'},
+ m1:{c:'การกลั่นแกล้งในกลุ่มแชตของห้องเรียน',a:'วิเคราะห์บทบาทของผู้ยืนดู ฝึกพูดช่วยเพื่อน และรู้ช่องทางขอความช่วยเหลือจากครู'},
+ m2:{c:'ข่าวการกลั่นแกล้งและผลต่อใจของผู้ถูกกระทำ',a:'ออกแบบแคมเปญหยุดรังแกกันในโรงเรียน และฝึกแผ่เมตตาต่อตนเองและผู้อื่น'},
+ ad:{c:'การสื่อสารด้วยเมตตาในครอบครัวและที่ทำงาน ไม่ใช้คำพูดรุนแรง',a:'ฝึกฟังอย่างตั้งใจเป็นคู่ ปฏิบัติแผ่เมตตา 5 นาที และตั้งเป้าพูดดีหนึ่งประโยคต่อวัน'}}},
+{id:'mindful',name:'สติและการควบคุมอารมณ์',tag:'หยุดคิดก่อนพูดและทำ',term:'สติ สัมปชัญญะ · ขันติ ทมะ',
+ blurb:'สติคือความระลึกได้ สัมปชัญญะคือความรู้ตัว สองอย่างนี้ช่วยให้หยุดก่อนพูดหรือทำ ขันติคือความอดทน ทมะคือการฝึกข่มใจ',
+ obj:['อธิบายสติและสัมปชัญญะด้วยตัวอย่างในชีวิตประจำวัน','รู้จักอารมณ์โกรธและเครียด พร้อมวิธีทำใจให้สงบ','ฝึกหายใจหรือเจริญสติสั้นๆ ได้ด้วยตนเอง'],
+ cell:{
+ p1:{c:'นิทานเต่าน้อยที่หดหัวเข้ากระดองเมื่อโกรธ แล้วหายใจลึกๆ',a:'ฝึก "หายใจเป่าลูกโป่ง" นับ 5 ครั้ง และเล่นเกมหยุดนิ่งเมื่อเพลงหยุด'},
+ p2:{c:'โกรธเพื่อนจนพูดคำแรงๆ แล้วเสียใจภายหลัง',a:'เกมไฟจราจรอารมณ์ แดงหยุด เหลืองคิด เขียวทำ พร้อมฝึกเดินจงกรมสั้นๆ 3 นาที'},
+ m1:{c:'แรงกดดันจากเพื่อน การสอบ และโซเชียลมีเดียที่ทำให้เครียด',a:'ฝึกสแกนร่างกาย 5 นาที และเขียนสมุดอารมณ์ ระบุสิ่งที่กระตุ้นกับวิธีรับมือ'},
+ m2:{c:'ความเครียดจากการสอบเข้าและการเลือกเส้นทางชีวิต',a:'ฝึกสมาธิลมหายใจ 10 นาที ออกแบบแผนจัดการความเครียดของตนเอง และแลกเปลี่ยนในกลุ่ม'},
+ ad:{c:'ความเครียดจากงาน เงิน และบทบาทในครอบครัว',a:'ปฏิบัติสมาธิภาวนาและเดินจงกรม 15 นาที แล้วแลกเปลี่ยนวิธีนำสติไปใช้กับงานประจำวัน'}}},
+{id:'diligence',name:'ขยัน อดทน รับผิดชอบ',tag:'ทำให้สำเร็จด้วยความเพียร',term:'อิทธิบาท 4',
+ blurb:'อิทธิบาท 4 คือทางสู่ความสำเร็จ ฉันทะ พอใจรักในสิ่งที่ทำ วิริยะ พากเพียร จิตตะ ใจจดจ่อ วิมังสา ไตร่ตรองและปรับปรุง',
+ obj:['บอกองค์ประกอบของอิทธิบาท 4','ตั้งเป้าหมายเล็กๆ และลงมือทำจนสำเร็จ','ยอมรับผลของการกระทำและรับผิดชอบหน้าที่ของตน'],
+ cell:{
+ p1:{c:'นิทานเต่ากับกระต่าย',a:'เกมต่อบล็อกหอคอยเป็นทีม แล้วตั้งเป้า "วันนี้หนูทำเองได้" เช่น จัดกระเป๋า เก็บที่นอน'},
+ p2:{c:'นักเรียนที่ฝึกซ้อมทุกวันจนทำสิ่งที่ยากได้สำเร็จ',a:'ตั้งเป้าหมาย 2 สัปดาห์ตามอิทธิบาท 4 พร้อมตารางติดตามผลรายวัน'},
+ m1:{c:'ทำไมหลายคนเริ่มต้นดีแต่ล้มเลิกกลางทาง เช่น ออกกำลังกาย หรืออ่านหนังสือ',a:'ออกแบบแผนปฏิบัติ 21 วัน และจับคู่เพื่อนคอยติดตามกันและกัน'},
+ m2:{c:'การจัดเวลาระหว่างเรียน กิจกรรม และงานพิเศษ',a:'วิเคราะห์ด้วยอิทธิบาท 4 เขียนแผนชีวิต 1 ปี และฟังประสบการณ์จากรุ่นพี่'},
+ ad:{c:'การรักษาวินัยและความรับผิดชอบเมื่อเหนื่อยล้าจากงาน',a:'ทบทวนเป้าหมายชีวิตและการงานด้วยอิทธิบาท 4 และจับคู่กัลยาณมิตรช่วยติดตาม'}}},
+{id:'service',name:'จิตอาสา แบ่งปัน',tag:'ให้ พูดดี ช่วยเหลือ วางตนเสมอต้นเสมอปลาย',term:'สังคหวัตถุ 4',
+ blurb:'สังคหวัตถุ 4 คือหลักยึดเหนี่ยวใจกัน ทาน แบ่งปัน ปิยวาจา พูดไพเราะ อัตถจริยา ช่วยเหลือ สมานัตตตา วางตนสม่ำเสมอ',
+ obj:['บอกความหมายของสังคหวัตถุ 4','เสนอวิธีช่วยเหลือผู้อื่นตามกำลังของตน','ร่วมกิจกรรมจิตอาสาและสะท้อนความรู้สึกหลังลงมือทำ'],
+ cell:{
+ p1:{c:'นิทานช้างน้อยแบ่งอาหารให้เพื่อนสัตว์ในป่า',a:'แบ่งปันขนมหรือของเล่นกับเพื่อน และเก็บขยะรอบห้องเรียนเป็นทีม'},
+ p2:{c:'นักเรียนทำธนาคารขยะเพื่อหารายได้ช่วยเพื่อน',a:'วางแผนโครงการเล็ก "ห้องเรียนน่าอยู่" และลงมือทำในโรงเรียน'},
+ m1:{c:'จิตอาสาในชุมชน เช่น ทำความสะอาดวัด เยี่ยมผู้สูงอายุ',a:'แบ่งกลุ่มเลือกงานจิตอาสา ลงมือทำจริง และเขียนบันทึกสะท้อนใจ'},
+ m2:{c:'โครงการอาสาที่แก้ปัญหาจริงของชุมชน',a:'ทำโครงงานจิตอาสา 4 สัปดาห์ ตั้งแต่สำรวจปัญหา วางแผน ลงมือ จนสรุปผล'},
+ ad:{c:'การเป็นผู้นำจิตอาสาในหมู่บ้านและวัด',a:'ระดมความคิดโครงการชุมชนที่ทำได้จริง จัดทีมและแบ่งบทบาทตามความถนัด'}}},
+{id:'media',name:'รู้เท่าทันสื่อออนไลน์',tag:'คิดก่อนเชื่อ คิดก่อนแชร์',term:'กาลามสูตร · โยนิโสมนสิการ',
+ blurb:'กาลามสูตรสอนไม่ให้เชื่อเพียงเพราะฟังตามกันมา หรือเพราะผู้พูดน่าเชื่อถือ ให้พิจารณาด้วยเหตุผล โยนิโสมนสิการคือการคิดให้ถูกวิธี',
+ obj:['อธิบายหลักกาลามสูตรกับการรับข่าวสาร','ตรวจสอบข้อมูลก่อนเชื่อหรือแชร์ด้วยขั้นตอนง่ายๆ','ใช้สื่อออนไลน์อย่างปลอดภัยและเหมาะสม'],
+ cell:{
+ p1:{c:'นิทานกระต่ายตื่นตูมที่ได้ยินเสียงแล้วตกใจวิ่งหนี',a:'เกมกระซิบต่อๆ กันให้เห็นว่าข่าวเปลี่ยนไป และตกลงกติกาเวลาใช้หน้าจอ'},
+ p2:{c:'ข่าวลวงง่ายๆ ที่เด็กเห็นในแชตครอบครัวหรือในเกม',a:'ฝึก 3 ขั้น หยุด คิด ถาม ก่อนเชื่อ และทำโปสเตอร์ "กติกาออนไลน์ปลอดภัย"'},
+ m1:{c:'ข่าวปลอม คลิปตัดต่อ และการโอ้อวดตัวตนบนโซเชียล',a:'เกมนักสืบข้อเท็จจริง ตรวจข่าว 5 ชิ้น และเสวนาเรื่องรอยเท้าดิจิทัล'},
+ m2:{c:'ข้อมูลเท็จ การละเมิดความเป็นส่วนตัว และเนื้อหาที่ปั่นอารมณ์',a:'ฝึกตรวจแหล่งข่าวด้วยกาลามสูตร และทำแคมเปญสื่อสารสร้างสรรค์ในโรงเรียน'},
+ ad:{c:'ข่าวลวงด้านสุขภาพ ข้อความหลอกลวงทางการเงิน และการแชร์ต่อในกลุ่มไลน์ครอบครัว',a:'ฝึกตรวจข่าวและข้อความหลอกลวงจากตัวอย่าง และตกลงกติกาการแชร์ในกลุ่มไลน์'}}},
+{id:'vices',name:'ห่างไกลอบายมุข',tag:'รู้จักปฏิเสธสิ่งที่ทำลายชีวิต',term:'อบายมุข 6 · ศีลข้อ 5',
+ blurb:'อบายมุข 6 คือทางแห่งความเสื่อม ได้แก่ ดื่มสุรา เที่ยวกลางคืน เที่ยวดูการละเล่น เล่นการพนัน คบคนชั่วเป็นมิตร และเกียจคร้านทำการงาน',
+ obj:['บอกอบายมุข 6 และโทษของแต่ละข้อ','ฝึกทักษะปฏิเสธเมื่อถูกชักชวน','รู้ที่พึ่งและช่องทางขอความช่วยเหลือ'],
+ cell:{
+ p1:{c:'นิทานเด็กน้อยปฏิเสธขนมจากคนแปลกหน้า',a:'เกมป้าย "ทำได้ ไม่ควรทำ" และฝึกบอกผู้ใหญ่ที่ไว้ใจเมื่อไม่แน่ใจ'},
+ p2:{c:'เด็กที่เห็นคนในชุมชนสูบบุหรี่และดื่มเหล้า',a:'ฝึกปฏิเสธ 3 แบบ ปฏิเสธตรงๆ เปลี่ยนเรื่อง ชวนไปทำอย่างอื่น และแต่งคำขวัญ'},
+ m1:{c:'แรงกดดันจากเพื่อนให้ลองบุหรี่ไฟฟ้า การพนันออนไลน์ และเกม',a:'บทบาทสมมติฝึกปฏิเสธ พร้อมข้อมูลโทษต่อร่างกายและสมองจากผู้เชี่ยวชาญ'},
+ m2:{c:'พนันออนไลน์ แอปกู้เงิน และการใช้สารเสพติดในหมู่วัยรุ่น',a:'วิเคราะห์ต้นทุนชีวิตของอบายมุข และออกแบบแผนป้องกันตนเองพร้อมช่องทางขอคำปรึกษา'},
+ ad:{c:'สุรา พนัน และหนี้นอกระบบ กับผลต่อครอบครัวและชุมชน',a:'เสวนาแลกเปลี่ยน ชวนตั้งข้อตกลงวัดหรือหมู่บ้านปลอดอบายมุข และแนะนำแหล่งช่วยเหลือในพื้นที่'}}}
+];
+const ORDER={
+ p1:['gratitude','honesty','kindness','diligence','mindful','service','media','vices'],
+ p2:['honesty','kindness','gratitude','diligence','mindful','media','service','vices'],
+ m1:['mindful','kindness','media','honesty','vices','diligence','gratitude','service'],
+ m2:['media','vices','service','mindful','honesty','diligence','kindness','gratitude'],
+ ad:['gratitude','mindful','honesty','service','kindness','media','diligence','vices']
+};
+const PHASE={40:[5,10,5,15,5],50:[5,10,10,20,5],60:[5,10,10,25,10]};
+const PNAME=['เปิดใจ','เรื่องเล่า','หลักธรรม','กิจกรรม','สรุปและคำมั่น'];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lvOf=id=>LV.find(x=>x.id===id);
+const thOf=id=>T.find(x=>x.id===id);
+const hh=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const toMin=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):540};
+
+let S={lv:'p2',sel:[],start:'09:00',view:null};
+let lastFocus=null;
+let DBH=null,R=[],canWrite=true,loadState='loading',hubKind='all';
+const okUrl=u=>/^https:\/\/[^\s]+$/i.test(u||'');
+const resFor=(tid,lid)=>R.filter(r=>(r.theme===tid||r.theme==='all')&&(r.lv===lid||r.lv==='all'));
+const ICON={slide:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+ song:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'};
+const KIND={slide:'สไลด์',song:'เพลงและวิดีโอ'};
+function tileHtml(r,list){
+ const th=r.theme==='all'?'ทุกหัวข้อ':(thOf(r.theme)?.name||'');
+ const lvn=r.lv==='all'?'ทุกระดับ':(lvOf(r.lv)?.name||'');
+ const inner=`<div class="thumb">${ICON[r.kind]||ICON.slide}</div><div class="meta"><b>${esc(r.title||'ไม่มีชื่อ')}</b><span>${esc(th)} · ${esc(lvn)}</span></div>`;
+ const link=okUrl(r.url)?`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" aria-label="เปิด ${esc(r.title||'')} ในแท็บใหม่">${inner}</a>`:`<a>${inner}</a>`;
+ return `<div class="tile ${r.kind==='song'?'song':'slide'}"><span class="kind">${KIND[r.kind]||''}</span>${link}${canWrite&&DBH?`<button type="button" class="del" data-delres="${esc(r.id)}" aria-label="ลบลิงก์ ${esc(r.title||'')}">×</button>`:''}</div>`;
+}
+function renderHub(){
+ const L=lvOf(S.lv);
+ const tools=$('hubtools');
+ tools.innerHTML=['all','slide','song'].map(k=>`<button type="button" class="chip" data-hk="${k}" aria-pressed="${hubKind===k}">${k==='all'?'ทั้งหมด':KIND[k]}</button>`).join('')+'<span class="sp"></span>'+(DBH&&canWrite?'<button type="button" class="btn pri" data-addres>เพิ่มลิงก์</button>':'');
+ let items=R.filter(r=>(r.lv===S.lv||r.lv==='all')&&(hubKind==='all'||r.kind===hubKind));
+ let h;
+ if(!DBH&&loadState==='none')h=`<p class="hubmsg">ยังไม่มีลิงก์สไลด์และเพลงในคลัง</p>`;
+ else if(loadState==='loading')h=`<p class="hubmsg">กำลังโหลดลิงก์</p>`;
+ else if(loadState==='slow'&&!R.length)h=`<p class="hubmsg">ยังเชื่อมต่อคลังลิงก์ไม่ได้ ลองเปิดหน้านี้ใหม่ภายหลัง</p>`;
+ else if(!items.length)h=`<p class="hubmsg">ยังไม่มีลิงก์สำหรับ${esc(L.name)}${DBH&&canWrite?' กดเพิ่มลิงก์เพื่อวางลิงก์ Google สไลด์หรือเพลงจากยูทูป':''}</p>`;
+ else h=`<div class="tiles">${items.map(r=>tileHtml(r)).join('')}</div>`;
+ $('hub').innerHTML=h;
+}
+function renderResBox(){
+ const b=$('resBox');if(!b||!S.view||!S.view.startsWith('detail:'))return;
+ const id=S.view.slice(7),items=resFor(id,S.lv);
+ b.innerHTML=(items.length?`<div class="reslist">${items.map(r=>tileHtml(r)).join('')}</div>`:`<p class="note" style="margin:0">ยังไม่มีสไลด์หรือเพลงของหัวข้อนี้</p>`)+(DBH&&canWrite?`<p style="margin:10px 0 0"><button type="button" class="btn" data-addres="${id}">เพิ่มลิงก์ให้หัวข้อนี้</button></p>`:'');
+}
+function renderForm(pre){
+ const back=S.view;
+ S.view='form';
+ const kind=pre?.kind||'slide',theme=pre?.theme||'all',lv=pre?.lv||S.lv;
+ openSheet(`<div class="sheet-h"><h2 id="ovT">เพิ่มลิงก์</h2><button type="button" class="x" data-close aria-label="ปิด">×</button></div>
+ <div class="fm" id="fm" data-back="${esc(back||'')}">
+  <div><label for="f-kind">ประเภท</label><select id="f-kind"><option value="slide"${kind==='slide'?' selected':''}>สไลด์ (Google สไลด์)</option><option value="song"${kind==='song'?' selected':''}>เพลงหรือวิดีโอ (ยูทูป)</option></select></div>
+  <div><label for="f-theme">หัวข้อ</label><select id="f-theme"><option value="all">ทุกหัวข้อ</option>${T.map(t=>`<option value="${t.id}"${t.id===theme?' selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
+  <div><label for="f-lv">กลุ่มผู้เข้าอบรม</label><select id="f-lv"><option value="all">ทุกระดับ</option>${LV.map(l=>`<option value="${l.id}"${l.id===lv?' selected':''}>${esc(l.name)}</option>`).join('')}</select></div>
+  <div><label for="f-title">ชื่อที่แสดง</label><input id="f-title" type="text" maxlength="120" placeholder="เช่น สไลด์กตัญญู ป.4-6"></div>
+  <div><label for="f-url">ลิงก์ (ขึ้นต้นด้วย https://)</label><input id="f-url" type="url" inputmode="url" placeholder="https://docs.google.com/presentation/..."></div>
+  <p class="note" style="margin:0">ก่อนวางลิงก์ Google สไลด์ ให้ตั้งการแชร์เป็น "ทุกคนที่มีลิงก์ดูได้" เพื่อให้ผู้อบรมเปิดได้</p>
+  <div class="err" id="f-err" role="alert"></div>
+  <button type="button" class="btn pri" data-saveres>บันทึกลิงก์</button>
+ </div>`);
+}
+async function saveRes(){
+ const err=$('f-err'),url=$('f-url').value.trim(),title=$('f-title').value.trim();
+ if(!title){err.textContent='ใส่ชื่อที่แสดงก่อน';return}
+ if(!okUrl(url)){err.textContent='ลิงก์ต้องขึ้นต้นด้วย https://';return}
+ const rec={kind:$('f-kind').value,theme:$('f-theme').value,lv:$('f-lv').value,title,url,t:Date.now()};
+ try{
+  await DBH.collection('res').add(rec);
+  const back=$('fm').dataset.back;
+  if(back&&back.startsWith('detail:'))renderDetail(back.slice(7));else closeSheet();
+ }catch(e){
+  err.textContent=(e&&e.code==='invalid_argument')?'บัญชีนี้ไม่มีสิทธิ์เพิ่มลิงก์ ให้เจ้าของหน้าเป็นผู้เพิ่ม':'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง';
+ }
+}
+async function delRes(id){
+ try{await DBH.doc('res/'+id).delete()}catch(e){}
+}
+async function loadStatic(){
+ try{
+  const r=await fetch('links.json',{cache:'no-cache'});
+  if(!r.ok)throw new Error('no file');
+  const j=await r.json();
+  R=(Array.isArray(j)?j:[]).map((x,i)=>Object.assign({id:'s'+i,t:i},x));
+  loadState='ok';canWrite=false;
+ }catch(e){loadState='none'}
+ renderHub();renderResBox();
+}
+async function initDb(){
+ const slow=setTimeout(()=>{if(loadState==='loading'){loadState='slow';renderHub()}},10000);
+ try{
+  const c=window.claude;
+  DBH=c&&c.use?await c.use('db'):null;
+  if(!DBH){clearTimeout(slow);await loadStatic();return}
+  try{const u=await c.use('user');if(u&&u.can){const w=await u.can('data.write');if(w===false)canWrite=false}}catch(e){}
+  DBH.collection('res').onSnapshot(snap=>{
+   clearTimeout(slow);
+   R=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(a.t||0)-(b.t||0));
+   loadState='ok';renderHub();renderResBox();
+  },()=>{clearTimeout(slow);loadState='slow';renderHub()});
+ }catch(e){clearTimeout(slow);await loadStatic()}
+}
+const save=()=>{try{window.claude?.hot?.snapshot(()=>({lv:S.lv,sel:S.sel,start:S.start}))}catch(e){}};
+
+function slidesOf(t,L){
+ const c=t.cell[L.id];
+ return [
+  'เปิดเรื่อง: '+L.open,
+  'เรื่องเล่าหรือกรณีศึกษา: '+c.c,
+  'หลักธรรม: '+t.term,
+  'ผลของการทำและไม่ทำ: ให้ผู้เข้าอบรมเล่าผลดีและผลเสียที่เกิดขึ้นจริง',
+  'กิจกรรม: '+c.a,
+  'สรุป คำมั่น และภารกิจต่อเนื่อง'
+ ];
+}
+
+function renderLevels(){
+ $('levels').innerHTML=LV.map((L,i)=>`<button type="button" class="lv" data-l="${L.id}" data-lv="${L.id}" aria-pressed="${L.id===S.lv}"><span class="no">ระดับ ${i+1}</span><span class="nm">${esc(L.name)}</span><span class="gr">${esc(L.grade)}</span></button>`).join('');
+ const L=lvOf(S.lv);
+ document.body.dataset.l=S.lv;
+ $('lvinfo').innerHTML=
+  `<div><dt>เวลาต่อหัวข้อ</dt><dd>${L.min} นาที (แนะนำไม่เกิน ${L.max} หัวข้อต่อวัน)</dd></div>
+   <div><dt>เป้าหมายของวัยนี้</dt><dd>${esc(L.focus)}</dd></div>
+   <div><dt>รูปแบบสื่อและสไลด์</dt><dd>${esc(L.style)}</dd></div>
+   <div><dt>การวัดผล</dt><dd>${esc(L.assess)}</dd></div>`;
+}
+function renderQuick(){
+ const L=lvOf(S.lv);
+ $('quick').innerHTML=
+  `<button type="button" class="chip" data-pack="3">ชุดครึ่งวัน 3 หัวข้อ (${3*L.min} นาที)</button>
+   <button type="button" class="chip" data-pack="5">ชุดเต็มวัน 5 หัวข้อ (${5*L.min} นาที)</button>
+   <button type="button" class="chip" data-pack="8">ชุดค่ายครบ 8 หัวข้อ</button>
+   <button type="button" class="chip ghost" data-pack="0">ล้างที่เลือก</button>`;
+}
+function renderShelf(){
+ const L=lvOf(S.lv);
+ const ids=ORDER[L.id];
+ $('shelf').innerHTML=ids.map((id,i)=>{
+  const t=thOf(id),on=S.sel.includes(id),c=t.cell[L.id];
+  return `<article class="card${on?' on':''}">
+   <span class="term">${esc(t.term)}${i<3?' · แนะนำสำหรับวัยนี้':''}</span>
+   <h3>${esc(t.name)}</h3>
+   <p class="tag">${esc(t.tag)}</p>
+   <p class="case"><b>เรื่องเล่าสำหรับ${esc(L.name)}</b>${esc(c.c)}</p>
+   <div class="row">
+    <button type="button" class="btn" data-detail="${id}">ดูรายละเอียด</button>
+    <button type="button" class="btn pri grow" data-toggle="${id}" aria-pressed="${on}">${on?'เลือกแล้ว ✓ นำออก':'เพิ่มลงชุด'}</button>
+   </div></article>`;
+ }).join('');
+}
+function totals(){
+ const L=lvOf(S.lv),n=S.sel.length;
+ return {n,min:n*L.min};
+}
+function renderBar(){
+ const L=lvOf(S.lv),{n,min}=totals();
+ if(!n){$('barA').textContent='ชุดของคุณยังว่าง';$('barB').textContent='เลือกหัวข้อจากด้านบนได้เลย';return}
+ $('barA').textContent=`${n} หัวข้อ · ${L.name}`;
+ const h=Math.floor(min/60),m=min%60;
+ $('barB').textContent=`เนื้อหา ${min} นาที (${h?h+' ชม. ':''}${m?m+' นาที':''})`;
+}
+function renderAll(){renderLevels();renderQuick();renderShelf();renderHub();renderBar();if(S.view==='cart')renderCart();save()}
+
+function agenda(){
+ const L=lvOf(S.lv),rows=[];let cur=toMin(S.start),lunch=false;
+ const startedMorning=cur<720;
+ S.sel.forEach((id,i)=>{
+  rows.push({k:'m',id,from:cur,to:cur+L.min});cur+=L.min;
+  if(i<S.sel.length-1){
+   if(startedMorning&&!lunch&&cur>=720){rows.push({k:'g',label:'พักรับประทานอาหาร',from:cur,to:cur+60});cur+=60;lunch=true}
+   else{rows.push({k:'g',label:'พัก',from:cur,to:cur+10});cur+=10}
+  }
+ });
+ return {rows,end:cur};
+}
+function planText(){
+ const L=lvOf(S.lv),A=agenda();
+ let s=`แผนอบรมคุณธรรม จริยธรรม\nกลุ่มผู้เข้าอบรม: ${L.name} (${L.grade})\nเวลา ${hh(toMin(S.start))}-${hh(A.end)} น.\n`;
+ A.rows.forEach(r=>{
+  if(r.k==='g'){s+=`\n${hh(r.from)}-${hh(r.to)}  ${r.label}\n`;return}
+  const t=thOf(r.id),c=t.cell[L.id],p=PHASE[L.min];
+  s+=`\n${hh(r.from)}-${hh(r.to)}  ${t.name} (${t.term})\n`;
+  s+=`  จุดประสงค์: ${t.obj.join(' / ')}\n`;
+  s+=`  ผังเวลา: ${PNAME.map((n,i)=>n+' '+p[i]+' นาที').join(', ')}\n`;
+  s+=`  เรื่องเล่า: ${c.c}\n  กิจกรรม: ${c.a}\n`;
+  s+=`  โครงสไลด์:\n`+slidesOf(t,L).map((x,i)=>`    ${i+1}. ${x}`).join('\n')+'\n';
+  const rs=resFor(t.id,L.id).filter(x=>okUrl(x.url));
+  if(rs.length)s+=`  สไลด์และเพลง:\n`+rs.map(x=>`    - ${x.title}: ${x.url}`).join('\n')+'\n';
+ });
+ s+=`\nการวัดผล: ${L.assess}\nสื่อและอุปกรณ์: ${L.mat}\n`;
+ return s;
+}
+
+function openSheet(html){
+ lastFocus=document.activeElement;
+ $('sheet').innerHTML=html;$('ov').classList.add('show');
+ $('sheet').scrollTop=0;
+ const x=$('sheet').querySelector('.x');if(x)x.focus();
+}
+function closeSheet(){
+ $('ov').classList.remove('show');S.view=null;
+ if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}
+}
+function renderDetail(id){
+ const L=lvOf(S.lv),t=thOf(id),c=t.cell[L.id],p=PHASE[L.min],on=S.sel.includes(id);
+ S.view='detail:'+id;
+ openSheet(`
+ <div class="sheet-h"><h2 id="ovT">${esc(t.name)}<br><small style="font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400">สำหรับ${esc(L.name)} · ${esc(L.grade)}</small></h2><button type="button" class="x" data-close aria-label="ปิด">×</button></div>
+ <div class="sec"><h3>จุดประสงค์</h3><ul>${t.obj.map(o=>`<li>${esc(o)}</li>`).join('')}</ul><p class="box" style="margin-top:8px">เน้นวัยนี้: ${esc(L.focus)}</p></div>
+ <div class="sec"><h3>หลักธรรม: ${esc(t.term)}</h3><p>${esc(t.blurb)}</p></div>
+ <div class="sec"><h3>ผังเวลา ${L.min} นาที</h3><div class="tl">${PNAME.map((n,i)=>`<div>${n}<b>${p[i]}</b>นาที</div>`).join('')}</div></div>
+ <div class="sec"><h3>เรื่องเล่าหรือกรณีศึกษา</h3><p>${esc(c.c)}</p></div>
+ <div class="sec"><h3>กิจกรรมหลัก</h3><p>${esc(c.a)}</p></div>
+ <div class="sec"><h3>โครงสไลด์ 6 แผ่น</h3><ol class="slides">${slidesOf(t,L).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="note" style="margin-top:8px">รูปแบบสไลด์: ${esc(L.style)}</p></div>
+ <div class="sec"><h3>สไลด์และเพลงประกอบ</h3><div id="resBox"></div></div>
+ <div class="sec"><h3>สื่อและอุปกรณ์</h3><p>${esc(L.mat)}</p></div>
+ <div class="sec"><h3>การวัดผล</h3><p>${esc(L.assess)}</p></div>
+ <div class="sec"><button type="button" class="btn pri" style="width:100%" data-toggle="${id}" aria-pressed="${on}">${on?'เลือกแล้ว ✓ นำออกจากชุด':'เพิ่มลงชุดของฉัน'}</button></div>`);
+ renderResBox();
+}
+function renderCart(){
+ const L=lvOf(S.lv),A=agenda(),n=S.sel.length;
+ S.view='cart';
+ let body;
+ if(!n){
+  body=`<p class="empty">ยังไม่ได้เลือกหัวข้อ กดปุ่ม เพิ่มลงชุด ที่การ์ดหัวข้อ หรือเลือกชุดครึ่งวันและเต็มวันด้านบน</p>`;
+ }else{
+  const warn=n>L.max?`<p class="box" style="margin:12px 0">วัยนี้สมาธิเหมาะกับไม่เกิน ${L.max} หัวข้อต่อวัน ชุดนี้มี ${n} หัวข้อ ลองแบ่งเป็นหลายวัน</p>`:'';
+  body=`<div class="tf"><label for="start">เริ่มอบรมเวลา</label><input type="time" id="start" value="${esc(S.start)}"></div>
+  <ul class="ag">${A.rows.map(r=>{
+   if(r.k==='g')return `<li class="gap"><span class="tm">${hh(r.from)}-${hh(r.to)}</span><span class="nm">${r.label}</span></li>`;
+   const i=S.sel.indexOf(r.id),t=thOf(r.id);
+   return `<li><span class="tm">${hh(r.from)}-${hh(r.to)}</span><span class="nm">${esc(t.name)}</span><span class="mv">
+    <button type="button" data-up="${i}" aria-label="เลื่อนขึ้น" ${i===0?'disabled':''}>↑</button>
+    <button type="button" data-down="${i}" aria-label="เลื่อนลง" ${i===n-1?'disabled':''}>↓</button>
+    <button type="button" data-toggle="${r.id}" aria-label="นำ${esc(t.name)}ออก">×</button></span></li>`}).join('')}</ul>
+  <p class="note" style="margin-top:10px">จบเวลา ${hh(A.end)} น.</p>${warn}
+  <div class="sec"><h3>แผนฉบับข้อความ</h3><textarea class="plan" id="plan" readonly>${esc(planText())}</textarea>
+  <div style="display:flex;gap:8px;margin-top:8px;align-items:center"><button type="button" class="btn pri" data-copy>คัดลอกแผน</button><span id="cp" class="note" style="margin:0" role="status"></span></div></div>
+  <p class="box" style="margin-top:16px">ต้องการสไลด์จริงของชุดนี้ ให้บอก Claude ในแชตว่าเอาหัวข้อไหน กลุ่มไหน แล้วจะสร้างเป็นชุดสไลด์ให้</p>`;
+ }
+ const keep=$('sheet').scrollTop;
+ openSheet(`<div class="sheet-h"><h2 id="ovT">แผนอบรมของฉัน<br><small style="font-family:var(--f-body);font-size:14px;color:var(--muted);font-weight:400">${esc(L.name)} · ${n} หัวข้อ</small></h2><button type="button" class="x" data-close aria-label="ปิด">×</button></div>${body}`);
+ $('sheet').scrollTop=keep;
+}
+
+function toggle(id){
+ const i=S.sel.indexOf(id);
+ if(i>=0)S.sel.splice(i,1);else S.sel.push(id);
+ const v=S.view;
+ renderAll();
+ if(v&&v.startsWith('detail:'))renderDetail(v.slice(7));
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lv){S.lv=b.dataset.lv;renderAll();return}
+ if(b.dataset.pack!==undefined){const k=+b.dataset.pack;S.sel=k?ORDER[S.lv].slice(0,k):[];renderAll();return}
+ if(b.dataset.hk){hubKind=b.dataset.hk;renderHub();return}
+ if(b.dataset.addres!==undefined){renderForm(b.dataset.addres?{theme:b.dataset.addres}:null);return}
+ if(b.hasAttribute('data-saveres')){saveRes();return}
+ if(b.dataset.delres){delRes(b.dataset.delres);return}
+ if(b.dataset.detail){renderDetail(b.dataset.detail);return}
+ if(b.dataset.toggle){toggle(b.dataset.toggle);return}
+ if(b.dataset.up!==undefined){const i=+b.dataset.up;if(i>0){[S.sel[i-1],S.sel[i]]=[S.sel[i],S.sel[i-1]];renderAll()}return}
+ if(b.dataset.down!==undefined){const i=+b.dataset.down;if(i<S.sel.length-1){[S.sel[i+1],S.sel[i]]=[S.sel[i],S.sel[i+1]];renderAll()}return}
+ if(b.hasAttribute('data-close')){closeSheet();return}
+ if(b.id==='openCart'){renderCart();return}
+ if(b.hasAttribute('data-copy')){
+  const ta=$('plan'),msg=$('cp');
+  ta.select();
+  const ok=t=>{msg.textContent=t};
+  try{navigator.clipboard.writeText(ta.value).then(()=>ok('คัดลอกแล้ว'),()=>ok('คัดลอกอัตโนมัติไม่ได้ กดค้างที่กล่องข้อความแล้วเลือกคัดลอก'))}
+  catch(err){ok('คัดลอกอัตโนมัติไม่ได้ กดค้างที่กล่องข้อความแล้วเลือกคัดลอก')}
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='start'&&e.target.value){S.start=e.target.value;renderAll()}
+});
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('show'))closeSheet()});
+
+function start(d){
+ if(d&&LV.some(x=>x.id===d.lv))S.lv=d.lv;
+ if(d&&Array.isArray(d.sel))S.sel=d.sel.filter(id=>thOf(id));
+ if(d&&d.start)S.start=d.start;
+ renderAll();
+ initDb();
+}
+(window.claude?.hot?.ready)?window.claude.hot.ready(d=>start(d||{})):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
